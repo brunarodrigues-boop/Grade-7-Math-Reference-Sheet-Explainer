@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>STAAR Grade 7 Mathematics</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'DM Sans',sans-serif;background:#f8fafc;color:#1e293b}
+  .tabs::-webkit-scrollbar{display:none}
+  .pq-input{transition:border-color .15s}
+  .pq-input:focus{outline:none;border-color:var(--fc,#2563eb)!important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script>
+const e=React.createElement,useState=React.useState;
+
+// ─── Practice questions — 1 per topic ────────────────────────────────────────
+// Slope-Intercept: multi-step graph question
+// All others: single real-world question
+var QS={
+  "Slope-Intercept Form":{
+    type:"mcq",
+    showGraph:true,
+    intro:"Study the line on the graph. Which equation describes it?",
+    questions:[
+      {prompt:"What is the equation of this line?",
+       choices:["y = 2x + 4","y = −2x − 4","y = −2x + 4","y = 2x − 4"],correct:2},
+    ],
+    conclusion:"y = −2x + 4",
+    explanation:[
+      {label:"Step 1 — y-intercept (b)",
+       detail:"The y-intercept is where the line crosses the y-axis.\nLook at x = 0.  The line hits the y-axis at the point (0, 4).\nSo  b = 4."},
+      {label:"Step 2 — rise (change in y)",
+       detail:"Rise means how much the y-value changes between two points.\nUse the two marked points:  (0, 4)  and  (2, 0).\nrise  =  y₂ − y₁  =  0 − 4  =  −4\nThe answer is negative because the line goes DOWN as we move right."},
+      {label:"Step 3 — run (change in x)",
+       detail:"Run means how much the x-value changes between the same two points.\nUse the same points:  (0, 4)  and  (2, 0).\nrun  =  x₂ − x₁  =  2 − 0  =  2\nThe answer is positive because we moved to the RIGHT."},
+      {label:"Step 4 — slope (m)",
+       detail:"Slope measures how steep the line is.\nslope  =  rise ÷ run\nm  =  −4 ÷ 2  =  −2\nA negative slope means the line falls from left to right — which matches the graph."},
+      {label:"Step 5 — write the equation",
+       detail:"The formula is  y = mx + b.\nReplace m = −2 and b = 4:\ny = −2x + 4\nCheck:  when x = 0,  y = −2(0) + 4 = 4  ✓  (matches the y-intercept on the graph)"},
+    ]
+  },
+  "Constant of Proportionality":{
+    q:"A car travels 240 miles on 8 gallons of gas.  What is the constant of proportionality (miles per gallon)?",
+    a:30,
+    step:["Write the formula:  k = y ÷ x",
+          "y = miles travelled = 240,   x = gallons used = 8",
+          "Replace y and x:",
+          "k = 240 ÷ 8",
+          "k = 30 miles per gallon"]},
+  "Using Diameter":{
+    q:"A circular clock face has a diameter of 14 inches.  What is its circumference?  (π ≈ 3.14)",
+    a:43.96,
+    step:["Write the formula:  C = π × d",
+          "Replace π = 3.14 and d = 14:",
+          "C = 3.14 × 14",
+          "C = 43.96 in"]},
+  "Using Radius":{
+    q:"A circular swimming pool has a radius of 9 feet.  What is the distance all the way around?  (π ≈ 3.14)",
+    a:56.52,
+    step:["Write the formula:  C = 2 × π × r",
+          "Replace π = 3.14 and r = 9:",
+          "C = 2 × 3.14 × 9",
+          "C = 56.52 ft"]},
+  "Triangle":{
+    q:"A triangular sail has a base of 8 feet and a height of 11 feet.  What is the area?",
+    a:44,
+    step:["Write the formula:  A = (1/2) × b × h",
+          "Replace b = 8 and h = 11:",
+          "A = (1/2) × 8 × 11",
+          "A = (1/2) × 88",
+          "A = 44 ft²"]},
+  "Rectangle / Parallelogram":{
+    q:"A parallelogram-shaped tile has a base of 15 cm and a perpendicular height of 9 cm.  What is the area?",
+    a:135,
+    step:["Write the formula:  A = b × h",
+          "Replace b = 15 and h = 9:",
+          "A = 15 × 9",
+          "A = 135 cm²"]},
+  "Trapezoid":{
+    q:"A trapezoidal window has parallel bases of 5 cm and 11 cm, and a height of 6 cm.  What is the area?",
+    a:48,
+    step:["Write the formula:  A = (1/2) × (b₁ + b₂) × h",
+          "Replace b₁ = 5,  b₂ = 11,  h = 6:",
+          "A = (1/2) × (5 + 11) × 6",
+          "Add the bases first:  (5 + 11) = 16",
+          "A = (1/2) × 16 × 6",
+          "A = 8 × 6",
+          "A = 48 cm²"]},
+  "Circle":{
+    q:"A circular trampoline has a diameter of 14 feet.  What is its area?  (π ≈ 3.14)",
+    a:153.86,
+    step:["Write the formula:  A = π × r²",
+          "The problem gives diameter (d = 14 ft).  Find r first:",
+          "r = d ÷ 2 = 14 ÷ 2 = 7 ft",
+          "Replace π = 3.14 and r = 7:",
+          "A = 3.14 × 7²",
+          "A = 3.14 × 49",
+          "A = 153.86 ft²"]},
+  "Rectangular Prism":{
+    type:"mcq",
+    visual:"rect-prism",
+    intro:"A fish tank is 50 cm long, 20 cm wide, and 30 cm tall.",
+    questions:[
+      {prompt:"What is the volume of the fish tank?",
+       choices:["1,000 cm³","3,000 cm³","30,000 cm³","100,000 cm³"],correct:2},
+    ],
+    conclusion:"V = 30,000 cm³",
+    explanation:[
+      {label:"Step 1 — Formula",   detail:"Write the formula:  V = B × h"},
+      {label:"Step 2 — Base area", detail:"The base is a rectangle.  Write B = l × w\nReplace l = 50 and w = 20:\nB = 50 × 20 = 1,000 cm²"},
+      {label:"Step 3 — Substitute",detail:"Replace B = 1,000 and h = 30 in V = B × h:\nV = 1,000 × 30"},
+      {label:"Step 4 — Multiply",  detail:"V = 30,000 cm³"},
+    ]},
+  "Triangular Prism":{
+    q:"A triangular prism has a base area of 9 m² and a total volume of 54 m³.  What is the height of the prism?",
+    a:6,
+    step:["Write the formula:  V = B × h",
+          "Replace V = 54 and B = 9:",
+          "54 = 9 × h",
+          "Use the Division Property of Equality — divide both sides by 9:",
+          "54 ÷ 9 = (9 × h) ÷ 9",
+          "h = 6 m"]},
+  "Cylinder":{
+    q:"A cylindrical can has a radius of 4 cm and a height of 10 cm.  What is the volume?  (π ≈ 3.14)",
+    a:502.4,
+    step:["Write the formula:  V = B × h",
+          "Find the base area first.  The base is a circle:",
+          "B = π × r² = 3.14 × 4² = 3.14 × 16 = 50.24 cm²",
+          "Replace B = 50.24 and h = 10:",
+          "V = 50.24 × 10",
+          "V = 502.4 cm³"]},
+  "Square Pyramid":{
+    q:"A square pyramid model has a base side of 12 m and a height of 9 m.  What is the volume?",
+    a:432,
+    step:["Write the formula:  V = (1/3) × B × h",
+          "Find the base area first.  The base is a square:",
+          "B = s² = 12² = 144 m²",
+          "Replace B = 144 and h = 9:",
+          "V = (1/3) × 144 × 9",
+          "V = (1/3) × 1,296",
+          "V = 432 m³"]},
+  "Cone":{
+    q:"An ice-cream cone has a radius of 3 cm and a height of 10 cm.  What is the volume?  (π ≈ 3.14)",
+    a:94.2,
+    step:["Write the formula:  V = (1/3) × B × h",
+          "Find the base area first.  The base is a circle:",
+          "B = π × r² = 3.14 × 3² = 3.14 × 9 = 28.26 cm²",
+          "Replace B = 28.26 and h = 10:",
+          "V = (1/3) × 28.26 × 10",
+          "V = (1/3) × 282.6",
+          "V = 94.2 cm³"]},
+  "Distance":{
+    q:"A cyclist rides at 18 mph.  How far will they travel in 2.5 hours?",
+    a:45,
+    step:["Write the formula:  d = r × t",
+          "Replace r = 18 and t = 2.5:",
+          "d = 18 × 2.5",
+          "d = 45 miles"]},
+  "Simple Interest":{
+    q:"You deposit $650 in a savings account at 4% annual interest.  How much interest is earned in 3 years?",
+    a:78,
+    step:["Write the formula:  I = P × r × t",
+          "Replace P = 650,  r = 0.04,  t = 3:",
+          "I = 650 × 0.04 × 3",
+          "I = $78"]},
+  "Compound Interest":{
+    q:"You invest $1,000 at 10% annual interest compounded yearly.  What is the total amount after 2 years?",
+    a:1210,
+    step:["Write the formula:  A = P × (1 + r)ᵗ",
+          "Replace P = 1,000,  r = 0.10,  t = 2:",
+          "A = 1,000 × (1 + 0.10)²",
+          "A = 1,000 × (1.10)²",
+          "A = 1,000 × 1.21",
+          "A = $1,210"]},
+  "Pi (π)":{
+    type:"mcq",
+    showGraph:false,
+    intro:"π (pi) is a special constant found in every circle — no matter how big or small.",
+    questions:[
+      {prompt:"Which formula correctly defines what π actually IS?",
+       choices:["π = C × d","π = C ÷ d","π = d ÷ C","π = r ÷ C"],
+       correct:1},
+    ],
+    conclusion:"π = C ÷ d  ≈  3.14159…",
+    explanation:[
+      {label:"Definition",  detail:"For EVERY circle, dividing circumference (C) by diameter (d) gives exactly the same value: π ≈ 3.14.  This is what makes π a universal constant."},
+      {label:"Rearranged",  detail:"C = π × d     or     C = 2πr\nThese let you calculate circumference when you know diameter or radius."},
+      {label:"Area link",   detail:"A = π × r²   — π also appears in the area formula, scaling the radius squared to give the total space inside the circle."},
+      {label:"Memory tip",  detail:"Use π ≈ 3.14 (or 22/7) on STAAR.  The formula sheet provides both approximations."},
+    ]},
+};
+
+// Conversion practice questions (cycling, for the conversions tab)
+var CONV_QS=[
+  {q:"A road sign says a town is 3 miles away.  How many feet is that?",
+   a:15840,
+   step:["Write the conversion fact:  1 mile = 5,280 feet",
+         "Set up a proportion — let x = the unknown feet:",
+         "5,280 / 1  =  x / 3",
+         "Use the Multiplication Property of Equality — multiply both sides by 3:",
+         "5,280 × 3 = x",
+         "x = 15,840 feet"]},
+  {q:"You need 2.5 feet of ribbon.  How many inches is that?",
+   a:30,
+   step:["Write the conversion fact:  1 foot = 12 inches",
+         "Set up a proportion — let x = the unknown inches:",
+         "12 / 1  =  x / 2.5",
+         "Use the Multiplication Property of Equality — multiply both sides by 2.5:",
+         "12 × 2.5 = x",
+         "x = 30 inches"]},
+  {q:"A recipe calls for 3 quarts of broth.  How many pints is that?",
+   a:6,
+   step:["Write the conversion fact:  1 quart = 2 pints",
+         "Set up a proportion — let x = the unknown pints:",
+         "2 / 1  =  x / 3",
+         "Use the Multiplication Property of Equality — multiply both sides by 3:",
+         "2 × 3 = x",
+         "x = 6 pints"]},
+  {q:"A cooler holds 2 gallons of water.  How many cups is that?",
+   a:32,
+   step:["Write the conversion chain:",
+         "1 gallon = 4 quarts,   1 quart = 2 pints,   1 pint = 2 cups",
+         "Find cups per gallon:  4 × 2 × 2 = 16 cups per gallon",
+         "Set up a proportion — let x = the unknown cups:",
+         "16 / 1  =  x / 2",
+         "Use the Multiplication Property of Equality — multiply both sides by 2:",
+         "16 × 2 = x",
+         "x = 32 cups"]},
+  {q:"A package weighs 3 pounds.  How many ounces is that?",
+   a:48,
+   step:["Write the conversion fact:  1 pound = 16 ounces",
+         "Set up a proportion — let x = the unknown ounces:",
+         "16 / 1  =  x / 3",
+         "Use the Multiplication Property of Equality — multiply both sides by 3:",
+         "16 × 3 = x",
+         "x = 48 ounces"]},
+  {q:"A bag of flour has a mass of 2.5 kg.  What is that in grams?",
+   a:2500,
+   step:["Write the conversion fact:  1 kg = 1,000 g",
+         "Set up a proportion — let x = the unknown grams:",
+         "1,000 / 1  =  x / 2.5",
+         "Use the Multiplication Property of Equality — multiply both sides by 2.5:",
+         "1,000 × 2.5 = x",
+         "x = 2,500 g"]},
+  {q:"A nail is 4.5 cm long.  How many millimetres is that?",
+   a:45,
+   step:["Write the conversion fact:  1 cm = 10 mm",
+         "Set up a proportion — let x = the unknown mm:",
+         "10 / 1  =  x / 4.5",
+         "Use the Multiplication Property of Equality — multiply both sides by 4.5:",
+         "10 × 4.5 = x",
+         "x = 45 mm"]},
+];
+
+// tolerance: exact match for integers, ±0.5 for decimals
+function near(n,correct){
+  if(Number.isInteger(correct)) return Math.abs(n-correct)<0.01;
+  return Math.abs(n-correct)<0.5;
+}
+
+// ─── Sections data ────────────────────────────────────────────────────────────
+var sections=[
+  {
+    id:"linear",icon:"\u{1F4C8}",title:"Linear Equations",color:"#2563eb",
+    items:[
+      {name:"Slope-Intercept Form",formula:"y = mx + b",
+       details:[
+         {symbol:"y",meaning:"output (dependent variable)"},
+         {symbol:"x",meaning:"input (independent variable)"},
+         {symbol:"m",meaning:"slope — how much y changes when x increases by 1"},
+         {symbol:"b",meaning:"y-intercept — where the line crosses the y-axis"},
+       ],tip:null,visual:"slope"},
+      {name:"Constant of Proportionality",formula:"k = y / x",
+       details:[
+         {symbol:"k",meaning:"constant of proportionality"},
+         {symbol:"y = kx",meaning:"equation of proportional relationships"},
+       ],tip:"The graph always passes through the origin (0, 0).",visual:"proportional"},
+    ],
+  },
+  {
+    id:"circumference",icon:"⭕",title:"Circumference",color:"#7c3aed",
+    items:[
+      {name:"Using Diameter",formula:"C = πd",
+       details:[
+         {symbol:"C",meaning:"circumference (distance around the circle)"},
+         {symbol:"d",meaning:"diameter (across the center)"},
+       ],tip:null,visual:"circle-d"},
+      {name:"Using Radius",formula:"C = 2πr",
+       details:[{symbol:"r",meaning:"radius (half the diameter)"}],
+       tip:"Equivalent to πd since d = 2r",visual:"circle-r"},
+    ],
+  },
+  {
+    id:"area",icon:"\u{1F4D0}",title:"Area",color:"#059669",
+    items:[
+      {name:"Triangle",formula:"A = ½bh",
+       details:[{symbol:"b",meaning:"base"},{symbol:"h",meaning:"perpendicular height"}],
+       tip:null,visual:"triangle"},
+      {name:"Rectangle / Parallelogram",formula:"A = bh",
+       details:[{symbol:"b",meaning:"base"},{symbol:"h",meaning:"height"}],
+       tip:null,visual:"rectangle"},
+      {name:"Trapezoid",formula:"A = ½(b₁ + b₂)h",
+       details:[{symbol:"b₁",meaning:"top base"},{symbol:"b₂",meaning:"bottom base"},{symbol:"h",meaning:"height"}],
+       tip:null,visual:"trapezoid"},
+      {name:"Circle",formula:"A = πr²",
+       details:[{symbol:"r",meaning:"radius"}],tip:null,visual:"circle-area"},
+    ],
+  },
+  {
+    id:"volume",icon:"\u{1F4E6}",title:"Volume",color:"#d97706",
+    items:[
+      {name:"Rectangular Prism",formula:"V = Bh",
+       details:[
+         {symbol:"B",meaning:"area of the base"},
+         {symbol:"",meaning:"The base is a rectangle → B = length × width"},
+         {symbol:"h",meaning:"height of the prism"},
+       ],
+       tip:["Step 1: Find the area of the rectangular base (B = l × w).","Step 2: Multiply by the height (V = B × h)."],
+       visual:"rect-prism"},
+      {name:"Triangular Prism",formula:"V = Bh",
+       details:[
+         {symbol:"B",meaning:"area of the base"},
+         {symbol:"",meaning:"The base is a triangle → B = (1/2) × base × height of triangle"},
+         {symbol:"h",meaning:"length (depth) of the prism"},
+       ],
+       tip:["Step 1: Find the area of the triangular base: B = (1/2) × base × height.","Step 2: Multiply by the prism’s length (V = B × h)."],
+       visual:"tri-prism"},
+      {name:"Cylinder",formula:"V = Bh",
+       details:[
+         {symbol:"B",meaning:"area of the base"},
+         {symbol:"",meaning:"The base is a circle → B = πr²"},
+         {symbol:"h",meaning:"height of the cylinder"},
+       ],
+       tip:["Step 1: Find the area of the circular base (B = πr²).","Step 2: Multiply by the height (V = B × h)."],
+       visual:"cylinder"},
+      {name:"Square Pyramid",formula:"V = ⅓Bh",
+       details:[
+         {symbol:"B",meaning:"area of the base"},
+         {symbol:"",meaning:"The base is a square → B = side × side = s²"},
+         {symbol:"h",meaning:"height from base to tip (apex)"},
+       ],
+       tip:["Step 1: Find the area of the square base (B = s²).","Step 2: Multiply by height, then divide by 3 (V = (1/3) × B × h).","A pyramid is (1/3) the volume of a prism with the same base and height."],
+       visual:"sq-pyramid"},
+      {name:"Cone",formula:"V = ⅓Bh",
+       details:[
+         {symbol:"B",meaning:"area of the base"},
+         {symbol:"",meaning:"The base is a circle → B = πr²"},
+         {symbol:"h",meaning:"height from base to tip"},
+       ],
+       tip:["Step 1: Find the area of the circular base (B = πr²).","Step 2: Multiply by height, then divide by 3 (V = (1/3) × B × h).","A cone is (1/3) the volume of a cylinder with the same base and height."],
+       visual:"cone"},
+    ],
+  },
+  {
+    id:"extras",icon:"⚡",title:"Key Formulas",color:"#dc2626",
+    items:[
+      {name:"Pi (π)",formula:"π ≈ 3.14",
+       details:[
+         {symbol:"π",meaning:"≈ 3.14  or  ≈ 22/7"},
+         {symbol:"π = C/d",meaning:"circumference divided by diameter — always the same for every circle"},
+       ],tip:"Use π ≈ 3.14 on STAAR unless told otherwise.",visual:null},
+      {name:"Distance",formula:"d = rt",
+       details:[{symbol:"d",meaning:"distance"},{symbol:"r",meaning:"rate (speed)"},{symbol:"t",meaning:"time"}],
+       tip:null,visual:null},
+      {name:"Simple Interest",formula:"I = Prt",
+       details:[
+         {symbol:"I",meaning:"interest earned"},
+         {symbol:"P",meaning:"principal (starting amount)"},
+         {symbol:"r",meaning:"interest rate (as a decimal)"},
+         {symbol:"t",meaning:"time (usually in years)"},
+       ],
+       tip:"Check if the question asks for total interest or the final balance. Final Balance = Principal + Interest.",visual:null},
+      {name:"Compound Interest",formula:"A = P(1 + r)ᵗ",
+       details:[
+         {symbol:"A",meaning:"final amount of money"},
+         {symbol:"P",meaning:"starting amount (principal)"},
+         {symbol:"r",meaning:"interest rate (decimal)"},
+         {symbol:"t",meaning:"time (years)"},
+       ],
+       tip:null,visual:null},
+    ],
+  },
+  {
+    id:"conversions",icon:"\u{1F504}",title:"Unit Conversions",color:"#0891b2",
+    items:[],
+    conversions:{
+      length:{title:"Length",
+        customary:["1 mile = 1,760 yards","1 mile = 5,280 feet","1 yard = 3 feet","1 foot = 12 inches"],
+        metric:["1 km = 1,000 m","1 m = 100 cm","1 cm = 10 mm"]},
+      volume:{title:"Volume & Capacity",
+        customary:["1 gallon = 4 quarts","1 quart = 2 pints","1 pint = 2 cups","1 cup = 8 fl oz"],
+        metric:["1 L = 1,000 mL"]},
+      weight:{title:"Weight & Mass",
+        customary:["1 ton = 2,000 pounds","1 pound = 16 ounces"],
+        metric:["1 kg = 1,000 g","1 g = 1,000 mg"]},
+    },
+  },
+];
+
+// ─── SVG helper ───────────────────────────────────────────────────────────────
+function sv(tag,attrs){
+  var rest=Array.prototype.slice.call(arguments,2);
+  return e.apply(null,[tag,attrs].concat(rest));
+}
+
+// ─── ShapeSVG ─────────────────────────────────────────────────────────────────
+function ShapeSVG(props){
+  var type=props.type,c=props.color||"#d97706";
+  var fl=c+"12",fm=c+"22",sc=c+"99",dim="#94a3b8";
+  var ls={fill:c,fontSize:10,fontFamily:"'DM Mono',monospace",fontWeight:600};
+  var ds={stroke:dim,strokeWidth:1,strokeDasharray:"3,2"};
+  var bh={fill:c+"25",stroke:c,strokeWidth:2};
+
+  if(type==="slope") return sv("svg",{viewBox:"0 0 120 90",width:240,height:180},
+    sv("line",{x1:20,y1:80,x2:20,y2:8,stroke:"#cbd5e1",strokeWidth:1.2}),
+    sv("polygon",{points:"20,8 17,14 23,14",fill:"#cbd5e1"}),
+    sv("line",{x1:14,y1:75,x2:112,y2:75,stroke:"#cbd5e1",strokeWidth:1.2}),
+    sv("polygon",{points:"112,75 106,72 106,78",fill:"#cbd5e1"}),
+    sv("text",{x:112,y:84,fill:"#94a3b8",fontSize:9,fontFamily:"'DM Sans'"},"x"),
+    sv("text",{x:10,y:8,fill:"#94a3b8",fontSize:9,fontFamily:"'DM Sans'"},"y"),
+    sv("line",{x1:20,y1:62,x2:105,y2:18,stroke:c,strokeWidth:2.5}),
+    sv("circle",{cx:20,cy:62,r:4,fill:c}),
+    sv("text",{x:4,y:58,...ls,fontSize:11},"b"),
+    sv("text",{x:60,y:32,...ls,fontSize:11},"m"));
+
+  if(type==="proportional") return sv("svg",{viewBox:"0 0 180 150",width:280,height:230},
+    ...[30,50,70,90,110,130,150].map(function(x){return sv("line",{key:"gx"+x,x1:x,y1:10,x2:x,y2:130,stroke:"#e2e8f0",strokeWidth:.5});}),
+    ...[20,40,60,80,100,120].map(function(y){return sv("line",{key:"gy"+y,x1:20,y1:y,x2:160,y2:y,stroke:"#e2e8f0",strokeWidth:.5});}),
+    sv("line",{x1:30,y1:130,x2:30,y2:10,stroke:"#94a3b8",strokeWidth:1.5}),
+    sv("line",{x1:20,y1:120,x2:160,y2:120,stroke:"#94a3b8",strokeWidth:1.5}),
+    sv("text",{x:162,y:124,fill:"#94a3b8",fontSize:10},"x"),
+    sv("text",{x:26,y:8,fill:"#94a3b8",fontSize:10},"y"),
+    sv("line",{x1:30,y1:120,x2:145,y2:20,stroke:c,strokeWidth:2.5}),
+    sv("circle",{cx:30,cy:120,r:5,fill:c}),
+    sv("text",{x:10,y:135,...ls,fontSize:10},"(0, 0)"),
+    sv("circle",{cx:60,cy:94,r:3.5,fill:c,opacity:.5}),
+    sv("circle",{cx:90,cy:68,r:3.5,fill:c,opacity:.5}),
+    sv("circle",{cx:120,cy:42,r:3.5,fill:c,opacity:.5}),
+    sv("line",{x1:90,y1:68,x2:90,y2:120,stroke:c,strokeWidth:1,strokeDasharray:"4,2"}),
+    sv("line",{x1:30,y1:68,x2:90,y2:68,stroke:c,strokeWidth:1,strokeDasharray:"4,2"}),
+    sv("text",{x:50,y:64,...ls,fontSize:9},"y"),
+    sv("text",{x:93,y:98,...ls,fontSize:9},"x"));
+
+  if(type==="triangle") return sv("svg",{viewBox:"0 0 120 90",width:240,height:180},
+    sv("polygon",{points:"15,78 105,78 60,15",fill:fl,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:60,y1:15,x2:60,y2:78,...ds}),
+    sv("text",{x:63,y:50,...ls},"h"),
+    sv("text",{x:52,y:88,...ls},"b"));
+
+  if(type==="rectangle") return sv("svg",{viewBox:"0 0 260 100",width:300,height:115},
+    sv("rect",{x:10,y:12,width:80,height:55,fill:fl,stroke:sc,strokeWidth:1.5,rx:2}),
+    sv("text",{x:45,y:80,...ls},"b"),sv("text",{x:0,y:44,...ls},"h"),
+    sv("text",{x:30,y:96,...ls,fontSize:8,fill:dim},"Rectangle"),
+    sv("polygon",{points:"165,12 245,12 225,67 145,67",fill:fl,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:165,y1:12,x2:165,y2:67,...ds}),
+    sv("text",{x:168,y:44,...ls},"h"),sv("text",{x:178,y:80,...ls},"b"),
+    sv("text",{x:160,y:96,...ls,fontSize:8,fill:dim},"Parallelogram"));
+
+  if(type==="trapezoid") return sv("svg",{viewBox:"0 0 120 90",width:240,height:180},
+    sv("polygon",{points:"35,15 85,15 105,75 15,75",fill:fl,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:60,y1:15,x2:60,y2:75,...ds}),
+    sv("text",{x:50,y:11,...ls},"b₁"),
+    sv("text",{x:50,y:88,...ls},"b₂"),
+    sv("text",{x:63,y:48,...ls},"h"));
+
+  if(type==="circle-d"||type==="circle-r"||type==="circle-area") return sv("svg",{viewBox:"0 0 120 90",width:240,height:180},
+    sv("circle",{cx:60,cy:45,r:35,fill:fl,stroke:sc,strokeWidth:1.5}),
+    type==="circle-d"
+      ?[sv("line",{key:"dl",x1:25,y1:45,x2:95,y2:45,stroke:c,strokeWidth:2}),sv("text",{key:"dt",x:55,y:40,...ls},"d")]
+      :[sv("line",{key:"rl",x1:60,y1:45,x2:95,y2:45,stroke:c,strokeWidth:2}),sv("text",{key:"rt",x:72,y:40,...ls},"r")],
+    sv("circle",{cx:60,cy:45,r:2.5,fill:c}));
+
+  if(type==="rect-prism") return sv("svg",{viewBox:"0 0 160 130",width:280,height:220},
+    sv("polygon",{points:"20,95 80,110 140,95 80,80",...bh}),
+    sv("text",{x:70,y:100,...ls,fontSize:11,fill:c},"B"),
+    sv("line",{x1:20,y1:95,x2:20,y2:40,stroke:dim,strokeWidth:1,strokeDasharray:"4,3"}),
+    sv("line",{x1:80,y1:80,x2:80,y2:25,stroke:dim,strokeWidth:1,strokeDasharray:"4,3"}),
+    sv("polygon",{points:"20,95 80,110 80,55 20,40",fill:fl,stroke:sc,strokeWidth:1.5}),
+    sv("polygon",{points:"80,110 140,95 140,40 80,55",fill:fm,stroke:sc,strokeWidth:1.5}),
+    sv("polygon",{points:"20,40 80,55 140,40 80,25",fill:fl,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:148,y1:95,x2:148,y2:40,stroke:c,strokeWidth:1.5}),
+    sv("polygon",{points:"148,42 145,48 151,48",fill:c}),
+    sv("polygon",{points:"148,93 145,87 151,87",fill:c}),
+    sv("text",{x:152,y:70,...ls,fontSize:11},"h"));
+
+  if(type==="tri-prism") return sv("svg",{viewBox:"0 0 320 130",width:320,height:140},
+    sv("polygon",{points:"15,105 75,105 45,50",...bh}),
+    sv("text",{x:38,y:92,...ls,fontSize:11,fill:c},"B"),
+    sv("line",{x1:15,y1:105,x2:55,y2:95,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:75,y1:105,x2:115,y2:95,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:45,y1:50,x2:85,y2:40,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:55,y1:95,x2:115,y2:95,stroke:dim,strokeWidth:1,strokeDasharray:"4,3"}),
+    sv("line",{x1:55,y1:95,x2:85,y2:40,stroke:dim,strokeWidth:1,strokeDasharray:"4,3"}),
+    sv("polygon",{points:"75,105 115,95 85,40 45,50",fill:fm,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:115,y1:95,x2:85,y2:40,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:82,y1:110,x2:122,y2:100,stroke:c,strokeWidth:1.5}),
+    sv("polygon",{points:"84,110 89,106 87,112",fill:c}),
+    sv("polygon",{points:"120,100 115,104 117,98",fill:c}),
+    sv("text",{x:95,y:120,...ls,fontSize:11},"h"),
+    sv("polygon",{points:"195,115 255,115 225,100",...bh}),
+    sv("text",{x:218,y:112,...ls,fontSize:9,fill:c},"B"),
+    sv("line",{x1:195,y1:115,x2:195,y2:45,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:255,y1:115,x2:255,y2:45,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:225,y1:100,x2:225,y2:30,stroke:sc,strokeWidth:1.5}),
+    sv("polygon",{points:"195,45 255,45 225,30",fill:fl,stroke:sc,strokeWidth:1.5}),
+    sv("polygon",{points:"195,115 255,115 255,45 195,45",fill:fm,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:195,y1:45,x2:225,y2:30,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:195,y1:115,x2:225,y2:100,stroke:dim,strokeWidth:1,strokeDasharray:"4,3"}),
+    sv("line",{x1:255,y1:115,x2:225,y2:100,stroke:dim,strokeWidth:1,strokeDasharray:"4,3"}),
+    sv("line",{x1:265,y1:115,x2:265,y2:45,stroke:c,strokeWidth:1.5}),
+    sv("polygon",{points:"265,47 262,53 268,53",fill:c}),
+    sv("polygon",{points:"265,113 262,107 268,107",fill:c}),
+    sv("text",{x:269,y:82,...ls,fontSize:11},"h"));
+
+  if(type==="cylinder") return sv("svg",{viewBox:"0 0 160 140",width:280,height:240},
+    sv("ellipse",{cx:80,cy:110,rx:50,ry:18,...bh}),
+    sv("text",{x:72,y:115,...ls,fontSize:11,fill:c},"B"),
+    sv("rect",{x:30,y:35,width:100,height:75,fill:fl,stroke:"none"}),
+    sv("line",{x1:30,y1:110,x2:30,y2:35,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:130,y1:110,x2:130,y2:35,stroke:sc,strokeWidth:1.5}),
+    sv("ellipse",{cx:80,cy:35,rx:50,ry:18,fill:fl,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:80,y1:35,x2:130,y2:35,stroke:c,strokeWidth:1.5,strokeDasharray:"4,2"}),
+    sv("text",{x:100,y:30,...ls,fontSize:9},"r"),
+    sv("circle",{cx:80,cy:35,r:2,fill:c}),
+    sv("line",{x1:140,y1:110,x2:140,y2:35,stroke:c,strokeWidth:1.5}),
+    sv("polygon",{points:"140,37 137,43 143,43",fill:c}),
+    sv("polygon",{points:"140,108 137,102 143,102",fill:c}),
+    sv("text",{x:144,y:75,...ls,fontSize:11},"h"));
+
+  if(type==="sq-pyramid") return sv("svg",{viewBox:"0 0 160 140",width:280,height:240},
+    sv("polygon",{points:"30,105 80,120 130,105 80,90",...bh}),
+    sv("text",{x:71,y:108,...ls,fontSize:11,fill:c},"B"),
+    sv("line",{x1:30,y1:105,x2:80,y2:20,stroke:dim,strokeWidth:1,strokeDasharray:"4,3"}),
+    sv("line",{x1:80,y1:90,x2:80,y2:20,stroke:dim,strokeWidth:1,strokeDasharray:"4,3"}),
+    sv("polygon",{points:"80,120 130,105 80,20",fill:fm,stroke:sc,strokeWidth:1.5}),
+    sv("polygon",{points:"30,105 80,120 80,20",fill:fl,stroke:sc,strokeWidth:1.5}),
+    sv("text",{x:40,y:118,...ls,fontSize:10},"s"),
+    sv("text",{x:108,y:118,...ls,fontSize:10},"s"),
+    sv("line",{x1:80,y1:105,x2:80,y2:20,stroke:c,strokeWidth:1.5,strokeDasharray:"4,3"}),
+    sv("line",{x1:145,y1:105,x2:145,y2:20,stroke:c,strokeWidth:1.5}),
+    sv("polygon",{points:"145,22 142,28 148,28",fill:c}),
+    sv("polygon",{points:"145,103 142,97 148,97",fill:c}),
+    sv("text",{x:149,y:65,...ls,fontSize:11},"h"),
+    sv("circle",{cx:80,cy:20,r:3,fill:c}));
+
+  if(type==="cone") return sv("svg",{viewBox:"0 0 160 140",width:280,height:240},
+    sv("ellipse",{cx:80,cy:115,rx:50,ry:16,fill:c+"20",stroke:"none"}),
+    sv("polygon",{points:"30,115 80,25 130,115",fill:fl,stroke:"none"}),
+    sv("line",{x1:30,y1:115,x2:80,y2:25,stroke:sc,strokeWidth:1.5}),
+    sv("line",{x1:130,y1:115,x2:80,y2:25,stroke:sc,strokeWidth:1.5}),
+    sv("ellipse",{cx:80,cy:115,rx:50,ry:16,fill:"none",stroke:c,strokeWidth:2}),
+    sv("text",{x:64,y:128,...ls,fontSize:12,fill:c},"B"),
+    sv("line",{x1:80,y1:115,x2:130,y2:115,stroke:c,strokeWidth:1.5}),
+    sv("text",{x:100,y:110,...ls,fontSize:9},"r"),
+    sv("circle",{cx:80,cy:115,r:2,fill:c}),
+    sv("line",{x1:80,y1:115,x2:80,y2:25,stroke:c,strokeWidth:1.5,strokeDasharray:"4,3"}),
+    sv("line",{x1:140,y1:115,x2:140,y2:25,stroke:c,strokeWidth:1.5}),
+    sv("polygon",{points:"140,27 137,33 143,33",fill:c}),
+    sv("polygon",{points:"140,113 137,107 143,107",fill:c}),
+    sv("text",{x:144,y:73,...ls,fontSize:11},"h"),
+    sv("circle",{cx:80,cy:25,r:3,fill:c}));
+
+  return null;
+}
+
+// ─── SlopeGraph — grid + line y=−2x+4 (negative slope) with rise/run annotation
+function SlopeGraph(){
+  var lc="#2563eb",ax="#94a3b8",gd="#f1f5f9",rr="#64748b",rd="#dc2626";
+  var ox=44,oy=126,sc=18;
+  function tx(x){return ox+x*sc;}
+  function ty(y){return oy-y*sc;}
+  var kids=[];
+  // grid verticals x=1..4, horizontals y=1..6
+  [1,2,3,4].forEach(function(x){kids.push(e("line",{key:"gx"+x,x1:tx(x),y1:8,x2:tx(x),y2:oy+8,stroke:gd,strokeWidth:1.2}));});
+  [1,2,3,4,5,6].forEach(function(y){kids.push(e("line",{key:"gy"+y,x1:22,y1:ty(y),x2:tx(4)+8,y2:ty(y),stroke:gd,strokeWidth:1.2}));});
+  // axes
+  kids.push(e("line",{key:"xa",x1:22,y1:oy,x2:tx(4)+14,y2:oy,stroke:ax,strokeWidth:1.5}));
+  kids.push(e("polygon",{key:"xarr",points:(tx(4)+16)+","+oy+" "+(tx(4)+10)+","+(oy-3)+" "+(tx(4)+10)+","+(oy+3),fill:ax}));
+  kids.push(e("line",{key:"ya",x1:ox,y1:oy+10,x2:ox,y2:6,stroke:ax,strokeWidth:1.5}));
+  kids.push(e("polygon",{key:"yarr",points:ox+",4 "+(ox-3)+",10 "+(ox+3)+",10",fill:ax}));
+  // axis letter labels
+  kids.push(e("text",{key:"xlbl",x:tx(4)+18,y:oy+12,fill:ax,fontSize:9,fontFamily:"'DM Sans'"},"x"));
+  kids.push(e("text",{key:"ylbl",x:ox+3,y:2,fill:ax,fontSize:9,fontFamily:"'DM Sans'"},"y"));
+  // tick numbers
+  [1,2,3,4].forEach(function(x){kids.push(e("text",{key:"xt"+x,x:tx(x),y:oy+13,fill:ax,fontSize:9,fontFamily:"'DM Mono'",textAnchor:"middle"},String(x)));});
+  [1,2,3,4,5,6].forEach(function(y){kids.push(e("text",{key:"yt"+y,x:ox-6,y:ty(y)+3,fill:ax,fontSize:9,fontFamily:"'DM Mono'",textAnchor:"end"},String(y)));});
+  kids.push(e("text",{key:"o",x:ox-6,y:oy+4,fill:ax,fontSize:9,fontFamily:"'DM Mono'",textAnchor:"end"},"0"));
+  // the line  y = -2x + 4  (falls from upper-left to lower-right)
+  kids.push(e("line",{key:"ln",x1:tx(-0.3),y1:ty(4.6),x2:tx(2.1),y2:ty(-0.2),stroke:lc,strokeWidth:2.5,strokeLinecap:"round"}));
+  // rise/run dashed helpers: run = horizontal (0,4)→(2,4); rise = vertical down (2,4)→(2,0)
+  kids.push(e("line",{key:"run",x1:tx(0),y1:ty(4),x2:tx(2),y2:ty(4),stroke:rr,strokeWidth:1.3,strokeDasharray:"5,3"}));
+  kids.push(e("line",{key:"ris",x1:tx(2),y1:ty(4),x2:tx(2),y2:ty(0),stroke:rd,strokeWidth:1.3,strokeDasharray:"5,3"}));
+  // labels: run below the horizontal dashed; rise to the right of the vertical dashed
+  kids.push(e("text",{key:"rnl",x:(tx(0)+tx(2))/2,y:ty(4)+14,fill:rr,fontSize:8,fontFamily:"'DM Mono'",textAnchor:"middle"},"run = 2"));
+  kids.push(e("text",{key:"rsl",x:tx(2)+26,y:(ty(4)+ty(0))/2+4,fill:rd,fontSize:8,fontFamily:"'DM Mono'",textAnchor:"start"},"rise = −4"));
+  // highlighted points: blue y-intercept (0,4), red x-intercept (2,0)
+  kids.push(e("circle",{key:"p1",cx:tx(0),cy:ty(4),r:5,fill:lc,stroke:"#fff",strokeWidth:1.5}));
+  kids.push(e("text",{key:"p1l",x:tx(0)+8,y:ty(4)-10,fill:lc,fontSize:9,fontFamily:"'DM Mono'",fontWeight:600},"(0, 4)"));
+  kids.push(e("circle",{key:"p2",cx:tx(2),cy:ty(0),r:5,fill:rd,stroke:"#fff",strokeWidth:1.5}));
+  kids.push(e("text",{key:"p2l",x:tx(2)+8,y:ty(0)-8,fill:rd,fontSize:9,fontFamily:"'DM Mono'",fontWeight:600},"(2, 0)"));
+  return e.apply(null,["svg",{viewBox:"0 0 180 148",width:"100%",style:{maxWidth:280}}].concat(kids));
+}
+
+// ─── renderStepLines: render step as multi-line or single string ──────────────
+function renderStepLines(step,clr){
+  var defClr=clr||"inherit";
+  if(!Array.isArray(step)) return e("div",{style:{fontSize:12,fontFamily:"'DM Mono'",color:defClr}},step);
+  return e("div",{style:{display:"flex",flexDirection:"column",gap:3}},
+    step.map(function(line,i){
+      var isHead=line.length>0&&line.slice(-1)===":";
+      return e("div",{key:i,style:{
+        fontSize:12,
+        fontFamily:isHead?"'DM Sans'":"'DM Mono'",
+        fontWeight:isHead?700:400,
+        color:isHead?"#334155":defClr,
+        paddingTop:isHead&&i>0?5:0
+      }},line||" ");
+    })
+  );
+}
+
+// ─── PracticePanel ────────────────────────────────────────────────────────────
+function PracticePanel(props){
+  var question=props.question;  // single {q,a,step} OR {type:"multistep",...}
+  var questions=props.questions;// array — only used for conversions cycling panel
+  var color=props.color;
+  // all hooks unconditionally at top
+  var _a=useState(""),ans=_a[0],setAns=_a[1];
+  var _r=useState(null),res=_r[0],setRes=_r[1];
+  var _si=useState(0),si=_si[0],setSi=_si[1];
+  var _done=useState(false),done=_done[0],setDone=_done[1];
+  var _qi=useState(0),qi=_qi[0],setQi=_qi[1]; // conversion cycling
+
+  if(!question&&(!questions||!questions.length)) return null;
+
+  // ── MCQ graph question (4 multiple-choice, negative-slope line) ───────────
+  if(question&&question.type==="mcq"){
+    var mq=question;
+    var mqTotal=mq.questions.length;
+    var cq=mq.questions[si];
+    var selIdx=ans===""?-1:parseInt(ans,10);
+    var labels=["A","B","C","D"];
+
+    function checkMCQ(){
+      if(selIdx<0){setRes("empty");return;}
+      setRes(selIdx===cq.correct?"correct":"wrong");
+      if(si===mqTotal-1) setDone(true); // last question → go straight to explanation
+    }
+    function advanceMCQ(){
+      if(si+1>=mqTotal){setDone(true);}
+      else{setSi(si+1);setAns("");setRes(null);}
+    }
+    function resetMCQ(){setSi(0);setAns("");setRes(null);setDone(false);}
+
+    var mcqHeader=e("div",{style:{borderTop:"1px solid #f1f5f9",marginTop:12,paddingTop:12}},
+      e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}},
+        e("span",{style:{fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:".08em",color:color,fontFamily:"'DM Sans'"}},"🎯 Practice"),
+        done
+          ?e("span",{style:{fontSize:11,color:"#22c55e",fontFamily:"'DM Mono'",fontWeight:700}},"✓ Complete")
+          :mqTotal>1&&e("span",{style:{fontSize:11,color:"#94a3b8",fontFamily:"'DM Mono'"}},"Question "+(si+1)+"/"+mqTotal)
+      ),
+      e("div",{style:{fontSize:12,color:"#64748b",fontFamily:"'DM Sans'",marginBottom:10,fontStyle:"italic"}},mq.intro),
+      (mq.showGraph||mq.visual)&&e("div",{style:{display:"flex",justifyContent:"center",padding:"14px 0",background:color+"05",borderRadius:10,marginBottom:4}},
+        mq.showGraph ? e(SlopeGraph,null) : e(ShapeSVG,{type:mq.visual,color:color})
+      )
+    );
+
+    // ── done screen: question + locked choices + result + explanation ─────────
+    if(done){
+      var q0=mq.questions[0];
+      var chosen=parseInt(ans,10);
+      // locked choices with correct/wrong highlighting
+      var lockedChoices=e("div",{style:{display:"flex",flexDirection:"column",gap:6,marginBottom:12}},
+        q0.choices.map(function(ch,i){
+          var isRight=i===q0.correct;
+          var isWrong=i===chosen&&i!==q0.correct;
+          var bg=isRight?"#f0fdf4":isWrong?"#fff7ed":"#f8fafc";
+          var bd=isRight?"1.5px solid #86efac":isWrong?"1.5px solid #fca5a5":"1.5px solid #e2e8f0";
+          var badgeBg=isRight?"#22c55e":isWrong?"#ef4444":"#cbd5e1";
+          return e("div",{key:i,style:{display:"flex",alignItems:"center",gap:10,padding:"9px 14px",borderRadius:9,background:bg,border:bd}},
+            e("span",{style:{fontSize:11,fontWeight:700,fontFamily:"'DM Mono'",background:badgeBg,color:"#fff",borderRadius:5,padding:"2px 7px",flexShrink:0}},labels[i]),
+            e("span",{style:{fontSize:13,fontFamily:"'DM Mono'",color:"#475569"}},ch),
+            isRight&&e("span",{style:{marginLeft:"auto",fontSize:15}},"✅"),
+            isWrong&&e("span",{style:{marginLeft:"auto",fontSize:15}},"❌")
+          );
+        })
+      );
+      // result banner
+      var resultBanner=res==="correct"
+        ?e("div",{style:{display:"flex",alignItems:"center",gap:8,padding:"10px 14px",background:"#f0fdf4",borderRadius:8,border:"1px solid #86efac",marginBottom:14}},
+           e("span",{style:{fontSize:18}},"✅"),
+           e("div",null,
+             e("div",{style:{fontSize:13,fontWeight:700,color:"#15803d",fontFamily:"'DM Sans'"}},"Correct!"),
+             e("div",{style:{fontSize:11,color:"#22c55e",fontFamily:"'DM Mono'",marginTop:2}},mq.conclusion)))
+        :e("div",{style:{padding:"10px 14px",background:"#fff7ed",borderRadius:8,border:"1px solid #fed7aa",marginBottom:14}},
+           e("div",{style:{fontSize:13,fontWeight:700,color:"#c2410c",fontFamily:"'DM Sans'"}},"Not quite"),
+           e("div",{style:{fontSize:11,fontFamily:"'DM Mono'",color:"#92400e",marginTop:2}},"Correct answer: C  →  "+mq.conclusion));
+      return e("div",null,mcqHeader,
+        // question label
+        e("div",{style:{fontSize:14,lineHeight:1.6,color:"#1e293b",fontFamily:"'DM Sans'",fontWeight:600,
+                        marginBottom:10,padding:"10px 14px",background:"#f8fafc",borderRadius:8,border:"1px solid #e2e8f0"}},
+          q0.prompt),
+        lockedChoices,
+        resultBanner,
+        // step-by-step explanation
+        e("div",{style:{fontSize:11,fontWeight:700,color:"#64748b",fontFamily:"'DM Sans'",textTransform:"uppercase",letterSpacing:".07em",marginBottom:8}},"How to find the equation"),
+        e("div",{style:{display:"flex",flexDirection:"column",gap:7}},
+          mq.explanation.map(function(ex,i){
+            return e("div",{key:i,style:{display:"flex",gap:10,alignItems:"flex-start",padding:"10px 13px",background:"#f8fafc",borderRadius:9,border:"1px solid #e2e8f0"}},
+              e("span",{style:{fontSize:10,fontWeight:700,fontFamily:"'DM Sans'",background:color,color:"#fff",borderRadius:6,padding:"2px 8px",whiteSpace:"nowrap",flexShrink:0,marginTop:1}},ex.label),
+              e("span",{style:{fontSize:12,fontFamily:"'DM Mono'",color:"#1e293b",lineHeight:1.75,whiteSpace:"pre-line"}},ex.detail)
+            );
+          })
+        ),
+        e("button",{onClick:resetMCQ,style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600,marginTop:12}},"Try again →")
+      );
+    }
+
+    // ── progress dots ────────────────────────────────────────────────────────
+    var dots=e("div",{style:{display:"flex",gap:5,margin:"10px 0 12px"}},
+      mq.questions.map(function(_,i){
+        return e("div",{key:i,style:{
+          width:9,height:9,borderRadius:"50%",
+          background:i<si?"#22c55e":i===si?color:"#e2e8f0",
+          transition:"background .2s"
+        }});
+      })
+    );
+
+    // ── choice buttons ───────────────────────────────────────────────────────
+    var choiceList=e("div",{style:{display:"flex",flexDirection:"column",gap:7,marginBottom:12}},
+      cq.choices.map(function(ch,i){
+        var isSel=selIdx===i;
+        var isRight=!!res&&i===cq.correct;
+        var isWrong=res==="wrong"&&i===selIdx&&i!==cq.correct;
+        var bg=isRight?"#f0fdf4":isWrong?"#fff7ed":isSel?color+"12":"#f8fafc";
+        var bd=isRight?"1.5px solid #86efac":isWrong?"1.5px solid #fca5a5":isSel?"1.5px solid "+color+"88":"1.5px solid #e2e8f0";
+        var badgeBg=isRight?"#22c55e":isWrong?"#ef4444":isSel?color:"#cbd5e1";
+        var txtColor=isRight?"#15803d":isWrong?"#c2410c":isSel?color:"#475569";
+        return e("button",{
+          key:i,disabled:!!res,
+          onClick:function(){if(!res){setAns(String(i));setRes(null);}},
+          style:{display:"flex",alignItems:"center",gap:11,padding:"10px 14px",borderRadius:9,
+                 background:bg,border:bd,cursor:res?"default":"pointer",
+                 textAlign:"left",width:"100%",transition:"border .15s, background .15s"}
+        },
+          e("span",{style:{fontSize:11,fontWeight:700,fontFamily:"'DM Mono'",background:badgeBg,
+                           color:"#fff",borderRadius:5,padding:"2px 7px",flexShrink:0}},labels[i]),
+          e("span",{style:{fontSize:13,fontFamily:"'DM Mono'",color:txtColor,fontWeight:isSel?600:400}},ch),
+          isRight&&e("span",{style:{marginLeft:"auto",fontSize:15}},"✅"),
+          isWrong&&e("span",{style:{marginLeft:"auto",fontSize:15}},"❌")
+        );
+      })
+    );
+
+    return e("div",null,mcqHeader,mqTotal>1&&dots,
+      // question prompt
+      e("div",{style:{fontSize:14,lineHeight:1.6,color:"#1e293b",fontFamily:"'DM Sans'",fontWeight:600,
+                      marginBottom:12,padding:"10px 14px",background:"#f8fafc",borderRadius:8,border:"1px solid #e2e8f0"}},
+        cq.prompt),
+      choiceList,
+      // check button — appears once selection made
+      !res&&selIdx>=0&&e("button",{onClick:checkMCQ,
+        style:{padding:"9px 22px",borderRadius:8,background:color,color:"#fff",border:"none",
+               cursor:"pointer",fontSize:13,fontWeight:700,fontFamily:"'DM Sans'",marginBottom:8}
+      },"Check"),
+      res==="empty"&&e("div",{style:{fontSize:13,color:"#94a3b8",fontFamily:"'DM Sans'",marginBottom:8}},"Select an answer first."),
+      // feedback
+      res==="correct"&&e("div",null,
+        e("div",{style:{display:"flex",alignItems:"center",gap:8,padding:"9px 14px",background:"#f0fdf4",
+                        borderRadius:8,border:"1px solid #86efac",marginBottom:8}},
+          e("span",{style:{fontSize:18}},"✅"),
+          e("span",{style:{fontSize:14,fontWeight:700,color:"#15803d",fontFamily:"'DM Sans'"}},"Correct!")
+        ),
+        e("button",{onClick:advanceMCQ,
+          style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",
+                 fontFamily:"'DM Sans'",fontWeight:600}
+        },si+1<mqTotal?"Next question →":"See full explanation →")
+      ),
+      res==="wrong"&&e("div",null,
+        e("div",{style:{padding:"9px 14px",background:"#fff7ed",borderRadius:8,border:"1px solid #fed7aa",marginBottom:8}},
+          e("div",{style:{fontSize:13,fontWeight:700,color:"#c2410c",fontFamily:"'DM Sans'"}},"Not quite!"),
+          e("div",{style:{fontSize:12,color:"#92400e",fontFamily:"'DM Mono'",marginTop:3}},
+            "Correct answer: "+labels[cq.correct]+" — "+cq.choices[cq.correct])
+        ),
+        e("button",{onClick:advanceMCQ,
+          style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",
+                 fontFamily:"'DM Sans'",fontWeight:600}
+        },si+1<mqTotal?"Next question →":"See full explanation →")
+      )
+    );
+  }
+
+  // ── SHAPE-STEP: 3D shape image + multi-step typed inputs ─────────────────
+  if(question&&question.type==="shapestep"){
+    var ss=question;
+    var ssTotal=ss.steps.length;
+    var ssStep=ss.steps[si];
+    function checkSS(){
+      var n=parseFloat(String(ans).replace(/[,$\s]/g,""));
+      if(isNaN(n)){setRes("empty");return;}
+      setRes(near(n,ssStep.answer)?"correct":"wrong");
+    }
+    function advanceSS(){
+      if(si+1>=ssTotal){setDone(true);}else{setSi(si+1);setAns("");setRes(null);}
+    }
+    function resetSS(){setSi(0);setAns("");setRes(null);setDone(false);}
+
+    var ssTop=e("div",{style:{borderTop:"1px solid #f1f5f9",marginTop:12,paddingTop:12}},
+      e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}},
+        e("span",{style:{fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:".08em",color:color,fontFamily:"'DM Sans'"}},"🎯 Practice"),
+        done
+          ?e("span",{style:{fontSize:11,color:"#22c55e",fontFamily:"'DM Mono'",fontWeight:700}},"✓ Complete")
+          :e("span",{style:{fontSize:11,color:"#94a3b8",fontFamily:"'DM Mono'"}},"Step "+(si+1)+"/"+ssTotal)
+      ),
+      e("div",{style:{fontSize:13,fontWeight:600,color:"#1e293b",fontFamily:"'DM Sans'",marginBottom:12}},ss.intro),
+      e("div",{style:{display:"flex",justifyContent:"center",padding:"14px 0",background:color+"05",borderRadius:12,marginBottom:4}},
+        e(ShapeSVG,{type:ss.visual,color:color})
+      )
+    );
+
+    if(done){
+      return e("div",null,ssTop,
+        e("div",{style:{padding:"14px 16px",background:"#f0fdf4",borderRadius:10,border:"1px solid #86efac",marginBottom:10,marginTop:10}},
+          e("div",{style:{fontSize:13,fontWeight:700,color:"#15803d",fontFamily:"'DM Sans'",marginBottom:4}},"🎉 All steps complete!"),
+          e("div",{style:{fontSize:15,fontFamily:"'DM Mono'",fontWeight:700,color:"#1e293b"}},"Answer:  "+ss.conclusion)
+        ),
+        e("button",{onClick:resetSS,style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600}},"Try again →")
+      );
+    }
+
+    var ssPills=e("div",{style:{display:"flex",gap:5,marginBottom:12}},
+      ss.steps.map(function(s,i){
+        var past=i<si,cur=i===si;
+        return e("div",{key:i,style:{
+          fontSize:11,padding:"3px 10px",borderRadius:20,fontFamily:"'DM Sans'",fontWeight:600,
+          background:past?"#f0fdf4":cur?color+"14":"#f8fafc",
+          color:past?"#15803d":cur?color:"#94a3b8",
+          border:"1px solid "+(past?"#86efac":cur?color+"44":"#e5e7eb")
+        }},(past?"✓ ":"")+s.label);
+      })
+    );
+
+    return e("div",null,ssTop,ssPills,
+      e("div",{style:{fontSize:14,lineHeight:1.65,color:"#1e293b",fontFamily:"'DM Sans'",marginBottom:12,
+                      padding:"10px 14px",background:"#f8fafc",borderRadius:8,border:"1px solid #e2e8f0",whiteSpace:"pre-line"}},
+        ssStep.prompt),
+      res!=="correct"&&e("div",{style:{display:"flex",gap:8,marginBottom:6}},
+        e("input",{
+          className:"pq-input",type:"text",value:ans,placeholder:"your answer…",
+          style:{flex:1,padding:"9px 12px",borderRadius:8,border:"1.5px solid #e2e8f0",fontSize:14,fontFamily:"'DM Mono'",color:"#1e293b","--fc":color},
+          onChange:function(ev){setAns(ev.target.value);setRes(null);},
+          onKeyDown:function(ev){if(ev.key==="Enter")checkSS();}
+        }),
+        e("button",{onClick:checkSS,style:{padding:"9px 16px",borderRadius:8,background:color,color:"#fff",border:"none",cursor:"pointer",fontSize:13,fontWeight:700,fontFamily:"'DM Sans'",flexShrink:0}},"Check")
+      ),
+      res==="empty"&&e("div",{style:{fontSize:13,color:"#94a3b8",fontFamily:"'DM Sans'",marginTop:2}},"Enter a number first."),
+      res==="correct"&&e("div",null,
+        e("div",{style:{display:"flex",alignItems:"flex-start",gap:10,padding:"10px 14px",background:"#f0fdf4",borderRadius:8,border:"1px solid #86efac",marginBottom:10}},
+          e("span",{style:{fontSize:18}},"✅"),
+          e("div",null,
+            e("div",{style:{fontSize:13,fontWeight:700,color:"#15803d",fontFamily:"'DM Sans'",marginBottom:5}},"Correct!"),
+            renderStepLines(ssStep.expl,"#22c55e")
+          )
+        ),
+        e("button",{onClick:advanceSS,style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600,padding:"2px 0"}},si+1<ssTotal?"Next step →":"See result →")
+      ),
+      res==="wrong"&&e("div",null,
+        e("div",{style:{padding:"10px 14px",background:"#fff7ed",borderRadius:8,border:"1px solid #fed7aa",marginBottom:10}},
+          e("div",{style:{fontSize:13,fontWeight:700,color:"#c2410c",marginBottom:6,fontFamily:"'DM Sans'"}},"Not quite — the answer is "+ssStep.answer),
+          renderStepLines(ssStep.expl,"#92400e")
+        ),
+        e("button",{onClick:advanceSS,style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600,padding:"2px 0"}},si+1<ssTotal?"Skip to next step →":"See result →")
+      )
+    );
+  }
+
+  // ── SINGLE question (formula topics) ─────────────────────────────────────
+  if(question&&!question.type){
+    var q=question;
+    function checkSingle(){
+      var n=parseFloat(String(ans).replace(/[,$\s]/g,""));
+      if(isNaN(n)){setRes("empty");return;}
+      setRes(near(n,q.a)?"correct":"wrong");
+    }
+    return e("div",{style:{borderTop:"1px solid #f1f5f9",marginTop:12,paddingTop:12}},
+      e("div",{style:{fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:".08em",color:color,fontFamily:"'DM Sans'",marginBottom:10}},"🎯 Practice"),
+      e("div",{style:{fontSize:14,lineHeight:1.6,color:"#1e293b",fontFamily:"'DM Sans'",marginBottom:12,padding:"10px 14px",background:"#f8fafc",borderRadius:8,border:"1px solid #e2e8f0"}},q.q),
+      res!=="correct"&&e("div",{style:{display:"flex",gap:8,marginBottom:6}},
+        e("input",{
+          className:"pq-input",type:"text",value:ans,placeholder:"your answer…",
+          style:{flex:1,padding:"9px 12px",borderRadius:8,border:"1.5px solid #e2e8f0",fontSize:14,fontFamily:"'DM Mono'",color:"#1e293b","--fc":color},
+          onChange:function(ev){setAns(ev.target.value);setRes(null);},
+          onKeyDown:function(ev){if(ev.key==="Enter")checkSingle();}
+        }),
+        e("button",{onClick:checkSingle,style:{padding:"9px 16px",borderRadius:8,background:color,color:"#fff",border:"none",cursor:"pointer",fontSize:13,fontWeight:700,fontFamily:"'DM Sans'",flexShrink:0}},"Check")
+      ),
+      res==="empty"&&e("div",{style:{fontSize:13,color:"#94a3b8",fontFamily:"'DM Sans'"}},"Enter a number first."),
+      res==="correct"&&e("div",null,
+        e("div",{style:{display:"flex",alignItems:"flex-start",gap:10,padding:"10px 14px",background:"#f0fdf4",borderRadius:8,border:"1px solid #86efac",marginBottom:8}},
+          e("span",{style:{fontSize:18}},"✅"),
+          e("div",null,
+            e("div",{style:{fontSize:14,fontWeight:700,color:"#15803d",fontFamily:"'DM Sans'",marginBottom:5}},"Correct!"),
+            renderStepLines(q.step,"#22c55e")
+          )
+        ),
+        e("button",{onClick:function(){setAns("");setRes(null);},style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600,padding:"2px 0"}},"Try again →")
+      ),
+      res==="wrong"&&e("div",null,
+        e("div",{style:{padding:"10px 14px",background:"#fff7ed",borderRadius:8,border:"1px solid #fed7aa",marginBottom:8}},
+          e("div",{style:{fontSize:13,fontWeight:700,color:"#c2410c",marginBottom:6,fontFamily:"'DM Sans'"}},"Not quite — the answer is "+q.a),
+          renderStepLines(q.step,"#92400e")
+        ),
+        e("button",{onClick:function(){setAns("");setRes(null);},style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600,padding:"2px 0"}},"Try again →")
+      )
+    );
+  }
+
+  // ── CYCLING array (conversions tab) ──────────────────────────────────────
+  var cq=questions[qi];
+  function checkConv(){
+    var n=parseFloat(String(ans).replace(/[,$\s]/g,""));
+    if(isNaN(n)){setRes("empty");return;}
+    setRes(near(n,cq.a)?"correct":"wrong");
+  }
+  function nextConv(){setQi(function(i){return(i+1)%questions.length;});setAns("");setRes(null);}
+  return e("div",{style:{borderTop:"1px solid #f1f5f9",marginTop:12,paddingTop:12}},
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}},
+      e("span",{style:{fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:".08em",color:color,fontFamily:"'DM Sans'"}},"🎯 Practice"),
+      e("span",{style:{fontSize:11,color:"#94a3b8",fontFamily:"'DM Mono'"}},(qi+1)+"/"+questions.length)
+    ),
+    e("div",{style:{fontSize:14,lineHeight:1.6,color:"#1e293b",fontFamily:"'DM Sans'",marginBottom:12,padding:"10px 14px",background:"#f8fafc",borderRadius:8,border:"1px solid #e2e8f0"}},cq.q),
+    res!=="correct"&&e("div",{style:{display:"flex",gap:8,marginBottom:6}},
+      e("input",{
+        className:"pq-input",type:"text",value:ans,placeholder:"your answer…",
+        style:{flex:1,padding:"9px 12px",borderRadius:8,border:"1.5px solid #e2e8f0",fontSize:14,fontFamily:"'DM Mono'",color:"#1e293b","--fc":color},
+        onChange:function(ev){setAns(ev.target.value);setRes(null);},
+        onKeyDown:function(ev){if(ev.key==="Enter")checkConv();}
+      }),
+      e("button",{onClick:checkConv,style:{padding:"9px 16px",borderRadius:8,background:color,color:"#fff",border:"none",cursor:"pointer",fontSize:13,fontWeight:700,fontFamily:"'DM Sans'",flexShrink:0}},"Check")
+    ),
+    res==="empty"&&e("div",{style:{fontSize:13,color:"#94a3b8",fontFamily:"'DM Sans'"}},"Enter a number first."),
+    res==="correct"&&e("div",null,
+      e("div",{style:{display:"flex",alignItems:"flex-start",gap:10,padding:"10px 14px",background:"#f0fdf4",borderRadius:8,border:"1px solid #86efac",marginBottom:8}},
+        e("span",{style:{fontSize:18}},"✅"),
+        e("div",null,
+          e("div",{style:{fontSize:14,fontWeight:700,color:"#15803d",fontFamily:"'DM Sans'",marginBottom:5}},"Correct!"),
+          renderStepLines(cq.step,"#22c55e")
+        )
+      ),
+      e("button",{onClick:nextConv,style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600,padding:"2px 0"}},"Next question →")
+    ),
+    res==="wrong"&&e("div",null,
+      e("div",{style:{padding:"10px 14px",background:"#fff7ed",borderRadius:8,border:"1px solid #fed7aa",marginBottom:8}},
+        e("div",{style:{fontSize:13,fontWeight:700,color:"#c2410c",marginBottom:6,fontFamily:"'DM Sans'"}},"Not quite — the answer is "+cq.a),
+        renderStepLines(cq.step,"#92400e")
+      ),
+      e("button",{onClick:nextConv,style:{fontSize:13,color:color,background:"none",border:"none",cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600,padding:"2px 0"}},"Next question →")
+    )
+  );
+}
+
+// ─── FormulaCard ──────────────────────────────────────────────────────────────
+function FormulaCard(props){
+  var item=props.item,sc=props.sectionColor;
+  var _s=useState(false),show=_s[0],setShow=_s[1];
+  var q=QS[item.name];
+
+  return e("div",{style:{background:"#fff",border:"1px solid #e5e7eb",borderRadius:14,padding:"16px 20px",marginBottom:12,boxShadow:"0 1px 3px rgba(0,0,0,0.04)"}},
+    e("div",{style:{marginBottom:4}},
+      e("div",{style:{fontSize:13,color:"#94a3b8",fontFamily:"'DM Sans'",marginBottom:4}},item.name),
+      e("div",{style:{fontSize:26,fontFamily:"'DM Mono'",fontWeight:500,color:"#1e293b",letterSpacing:"-0.02em"}},item.formula)
+    ),
+    item.visual&&e("div",{style:{display:"flex",justifyContent:"center",padding:"12px 0",background:sc+"05",borderRadius:10,margin:"8px 0",overflow:"hidden"}},
+      e("div",{style:{maxWidth:"100%",overflow:"hidden"}},
+        e(ShapeSVG,{type:item.visual,color:sc})
+      )
+    ),
+    e("div",{style:{marginTop:10}},
+      e("div",{style:{display:"flex",flexDirection:"column",gap:6}},
+        item.details.map(function(d,i){
+          return d.symbol
+            ?e("div",{key:i,style:{display:"flex",gap:10,alignItems:"baseline"}},
+                e("span",{style:{fontFamily:"'DM Mono'",fontSize:14,color:sc,fontWeight:600,minWidth:50}},d.symbol),
+                e("span",{style:{fontSize:14,color:"#475569",fontFamily:"'DM Sans'"}},d.meaning))
+            :e("div",{key:i,style:{marginLeft:50,padding:"6px 12px",background:sc+"0c",borderRadius:6,fontSize:14,color:sc,fontFamily:"'DM Mono'",fontWeight:600}},"➜ "+d.meaning);
+        })
+      ),
+      item.tip&&e("div",{style:{marginTop:10,padding:"10px 14px",background:sc+"0a",borderRadius:8,borderLeft:"3px solid "+sc,fontSize:13,color:"#475569",fontFamily:"'DM Sans'",lineHeight:1.55}},
+        Array.isArray(item.tip)
+          ?item.tip.map(function(line,i){return e("div",{key:i,style:{marginBottom:i<item.tip.length-1?6:0}},(i===0?"\u{1F4A1} ":"      ")+line);})
+          :"\u{1F4A1} "+item.tip
+      )
+    ),
+    // practice toggle
+    !!q&&e("div",{style:{marginTop:12}},
+      e("button",{
+        onClick:function(){setShow(!show)},
+        style:{
+          display:"inline-flex",alignItems:"center",gap:5,
+          fontSize:12,padding:"5px 12px",borderRadius:20,
+          background:show?sc+"14":"#f8fafc",
+          color:show?sc:"#94a3b8",
+          border:"1.5px solid "+(show?sc+"44":"#e5e7eb"),
+          cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600,
+          transition:"all .15s"
+        }
+      },"🎯 Practice ",show?"▲":"▼"),
+      show&&e(PracticePanel,{question:q,color:sc})
+    )
+  );
+}
+
+// ─── ConversionTable ──────────────────────────────────────────────────────────
+function ConversionTable(props){
+  var data=props.data;
+  var cs={padding:"8px 12px",fontSize:13,fontFamily:"'DM Mono'",color:"#475569",borderBottom:"1px solid #f1f5f9"};
+  var hs=Object.assign({},cs,{color:"#94a3b8",fontFamily:"'DM Sans'",fontSize:11,textTransform:"uppercase",letterSpacing:"0.08em",fontWeight:600});
+  var max=Math.max(data.customary.length,data.metric.length);
+  return e("div",{style:{marginBottom:20}},
+    e("div",{style:{fontSize:14,fontWeight:600,color:"#64748b",fontFamily:"'DM Sans'",marginBottom:8}},data.title),
+    e("table",{style:{width:"100%",borderCollapse:"collapse"}},
+      e("thead",null,e("tr",null,e("td",{style:hs},"Customary"),e("td",{style:hs},"Metric"))),
+      e("tbody",null,Array.from({length:max}).map(function(_,i){
+        return e("tr",{key:i},e("td",{style:cs},data.customary[i]||""),e("td",{style:cs},data.metric[i]||""));
+      }))
+    )
+  );
+}
+
+// ─── ConvPractice (standalone toggle for conversions section) ─────────────────
+function ConvPractice(props){
+  var color=props.color;
+  var _s=useState(false),show=_s[0],setShow=_s[1];
+  return e("div",{style:{marginTop:16,borderTop:"1px solid #f1f5f9",paddingTop:16}},
+    e("button",{
+      onClick:function(){setShow(!show)},
+      style:{
+        display:"inline-flex",alignItems:"center",gap:5,
+        fontSize:12,padding:"5px 12px",borderRadius:20,
+        background:show?color+"14":"#f8fafc",
+        color:show?color:"#94a3b8",
+        border:"1.5px solid "+(show?color+"44":"#e5e7eb"),
+        cursor:"pointer",fontFamily:"'DM Sans'",fontWeight:600,
+        transition:"all .15s"
+      }
+    },"🎯 Practice conversions ",show?"▲":"▼"),
+    show&&e(PracticePanel,{questions:CONV_QS,color:color})
+  );
+}
+
+// ─── App ──────────────────────────────────────────────────────────────────────
+function App(){
+  var _s=useState("linear"),active=_s[0],setActive=_s[1];
+  var current=sections.find(function(s){return s.id===active;});
+
+  return e("div",{style:{minHeight:"100vh",background:"#f8fafc",color:"#1e293b",fontFamily:"'DM Sans'",padding:"0 0 40px 0"}},
+    e("div",{style:{padding:"32px 24px 24px",textAlign:"center",background:"#fff",borderBottom:"1px solid #e5e7eb"}},
+      e("div",{style:{display:"inline-block",padding:"4px 14px",borderRadius:20,background:"#f1f5f9",border:"1px solid #e2e8f0",fontSize:11,fontWeight:600,letterSpacing:"0.1em",textTransform:"uppercase",color:"#64748b",marginBottom:12}},"STAAR Reference"),
+      e("h1",{style:{fontSize:28,fontWeight:700,margin:0,letterSpacing:"-0.03em",color:"#0f172a",lineHeight:1.2}},"Grade 7 Mathematics"),
+      e("p",{style:{fontSize:14,color:"#94a3b8",marginTop:6,marginBottom:0}},"Formula reference & practice questions")
+    ),
+    e("div",{className:"tabs",style:{display:"flex",gap:6,padding:"16px 16px 20px",overflowX:"auto",WebkitOverflowScrolling:"touch",scrollbarWidth:"none",background:"#fff",borderBottom:"1px solid #e5e7eb"}},
+      sections.map(function(s){
+        var on=active===s.id;
+        return e("button",{key:s.id,onClick:function(){setActive(s.id);},
+          style:{border:"none",outline:"none",cursor:"pointer",whiteSpace:"nowrap",padding:"8px 14px",borderRadius:10,fontSize:13,fontWeight:600,fontFamily:"'DM Sans'",transition:"all 0.2s ease",flexShrink:0,
+            background:on?s.color+"12":"#f8fafc",
+            color:on?s.color:"#94a3b8",
+            border:on?"1.5px solid "+s.color+"44":"1.5px solid #e5e7eb"}
+        },s.icon+" "+s.title);
+      })
+    ),
+    e("div",{style:{padding:"20px 16px 0",maxWidth:640,margin:"0 auto"}},
+      e("div",{style:{display:"flex",alignItems:"center",gap:10,marginBottom:16}},
+        e("div",{style:{width:36,height:36,borderRadius:10,background:current.color+"14",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}},current.icon),
+        e("h2",{style:{fontSize:20,fontWeight:700,margin:0,letterSpacing:"-0.02em",color:"#0f172a"}},current.title)
+      ),
+      current.items.map(function(item,i){
+        return e(FormulaCard,{key:current.id+"-"+i,item:item,sectionColor:current.color});
+      }),
+      current.conversions&&e("div",{style:{background:"#fff",border:"1px solid #e5e7eb",borderRadius:14,padding:"20px"}},
+        Object.values(current.conversions).map(function(conv,i){
+          return e(ConversionTable,{key:i,data:conv});
+        }),
+        e(ConvPractice,{color:current.color})
+      )
+    )
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(e(App));
+</script>
+</body>
+</html>
